@@ -14,12 +14,16 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "hono": "^4.11.4"
+    "@neondatabase/serverless": "^1.0.2",
+    "hono": "^4.11.4",
+    "kysely": "^0.28.10",
+    "kysely-neon": "^2.0.2"
   },
   "devDependencies": {
     "@types/node": "^25.0.9",
     "dotenv": "^17.2.3",
     "prisma": "^7.2.0",
+    "prisma-kysely": "^3.0.0",
     "typescript": "^5.9.3",
     "wrangler": "^4.59.3"
   }

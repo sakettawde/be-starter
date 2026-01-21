@@ -3,8 +3,13 @@ import { basicAuth } from 'hono/basic-auth'
 import { etag } from 'hono/etag'
 import { poweredBy } from 'hono/powered-by'
 import { prettyJSON } from 'hono/pretty-json'
+import { getDb } from './utils/db'
 
-const app = new Hono()
+type Bindings = {
+  DATABASE_URL: string
+}
+
+const app = new Hono<{ Bindings: Bindings }>()
 
 // Mount Builtin Middleware
 app.use('*', poweredBy())
@@ -45,7 +50,17 @@ app.onError((err, c) => {
 })
 
 // Routing
-app.get('/', (c) => c.text('Hono!!'))
+app.get('/', async (c) => {
+  const db = getDb(c.env)
+  try {
+    const result = await db.selectFrom('User').selectAll().limit(1).executeTakeFirst()
+    console.log(result)
+  } catch (error) {
+    console.error("Database query failed:", error);
+  }
+  return c.text('Hono!!')
+})
+
 // Use Response object directly
 app.get('/hello', () => new Response('This is /hello'))
 
